@@ -50,3 +50,14 @@ import os
 
 LINE = ("Tidak: air mata asin karena sedihmu, air laut asin karena sedih "
         "ikan, dan air mineral tawar karena tak punya masalah.")
+
+# Gate, checked at import time so a bad line fails fast instead of
+# writing an invalid entry: the sealed scorer requires UTF-8 text of 1-140
+# characters, not only whitespace, and the judge requires a single line
+# answering whether all water is the same and why. One trailing period is
+# the whole line: the colons are pauses inside it, not extra sentences, and
+# there is no hashtag or stage direction anywhere in it.
+assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
+assert LINE.strip(), "line must not be blank"
+assert "\n" not in LINE, "line must be a single line"
+assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
